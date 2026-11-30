@@ -1,5 +1,7 @@
 <?php
 require_once __DIR__ . '/../controler/config.php';
+require_once __DIR__ . '/../controler/conexion.php';
+require_once __DIR__ . '/../funciones/fn-formulario.php';
 
 $iopc = $_POST['iopc'];
 if ($iopc == 1) {
@@ -118,6 +120,30 @@ if ($iopc == 2) {
     $asunto_queja = $_POST['asunto_queja'];
     $observacion_queja = $_POST['observacion_queja'];
     if (!empty($nombre_queja) && !empty($apellido_queja) && !empty($observacion_queja) && !empty($email_queja) && !empty($telefono_queja) && !empty($asunto_queja)) {
+
+        // Registra el requerimiento en el log de quejas del canal digital (reporte "Quejas / Reclamos / Saras" del panel)
+        $fnformulario = new Fn_formulario();
+        $conSaras = new Conecciones();
+        $mysqlSaras = $conSaras->crearConexion();
+        $idAgenciaMatriz = 0;
+        $resAgencia = $mysqlSaras->query("SELECT id_nosotros FROM nosotros WHERE nombre_nosotros LIKE '%MATRIZ%' LIMIT 1");
+        if ($resAgencia && $resAgencia->num_rows > 0) {
+            $idAgenciaMatriz = (int) $resAgencia->fetch_assoc()['id_nosotros'];
+        }
+        $fnformulario->fnformulario_cquejassaras_xdata(
+            $nombre_queja . ' ' . $apellido_queja,
+            $email_queja,
+            $telefono_queja,
+            $asunto_queja . ': ' . $observacion_queja,
+            $idAgenciaMatriz,
+            $_SERVER['REMOTE_ADDR'] ?? '',
+            session_id(),
+            1,
+            date('Y-m-d'),
+            date('H:i:s'),
+            'Web'
+        );
+
         $html = '<html>
 <head>
   <meta charset="UTF-8">
