@@ -68,12 +68,24 @@ function enviarContacto() {
                 return response.text();
             })
             .then(data => {
-                // Mostrar resultados
-                if (data.error) {
-                    document.getElementById('resultado').innerHTML = data;
+                const resultado = document.getElementById('resultado');
+                const fueExitoso = data.indexOf('edffed') !== -1;
+
+                if (fueExitoso) {
+                    resultado.innerHTML =
+                            `<div style="margin-top:20px;background:#edffed;border:2px solid #4caf50;border-radius:10px;padding:16px 18px;display:flex;align-items:center;gap:12px;">
+                                <i class="fa-solid fa-circle-check" style="color:#2e7d32;font-size:22px;"></i>
+                                <div>
+                                    <p style="margin:0;font-weight:800;color:#1b5e20;">¡Enviado correctamente!</p>
+                                    <p style="margin:2px 0 0;color:#2e7d32;font-size:13px;">En la brevedad de lo posible uno de nuestros asesores responderá a tu mensaje.</p>
+                                </div>
+                            </div>`;
+                    formulario.reset();
                 } else {
-                    document.getElementById('resultado').innerHTML = data;
+                    resultado.innerHTML = data;
                 }
+
+                resultado.scrollIntoView({ behavior: 'smooth', block: 'center' });
             })
             .catch(error => {
                 document.getElementById('resultado').innerHTML =
