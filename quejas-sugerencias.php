@@ -87,6 +87,20 @@ $tituloPagina = 'Quejas y Sugerencias';
                         <input type="tel" name="telefono_queja" placeholder="Ej: 0998765432" required class="w-full bg-white border border-neutral-200 focus:border-[#a31a16]/40 rounded-xl px-4 py-3.5 text-neutral-800 font-semibold outline-none transition-all text-sm shadow-inner-sm">
                     </div>
                 </div>
+                <!-- Agencia a la que corresponde el requerimiento -->
+                <div class="flex flex-col gap-1.5">
+                    <label class="font-extrabold text-neutral-700 text-xs uppercase tracking-wider">Agencia*</label>
+                    <select name="id_gencia" required class="w-full bg-white border border-neutral-200 focus:border-[#a31a16]/40 rounded-xl px-4 py-3.5 text-neutral-800 font-semibold outline-none transition-all text-sm cursor-pointer shadow-inner-sm">
+                        <option value="">Seleccione la agencia relacionada</option>
+                        <?php
+                        $detagencia = $fnindex->fnindex_ragencia();
+                        while ($menuagencia = $detagencia->fetch_assoc()) {
+                            ?>
+                            <option value="<?php echo (int) $menuagencia['id_nosotros'] ?>"><?php echo htmlspecialchars($menuagencia['nombre_nosotros']) ?></option>
+                        <?php } ?>
+                    </select>
+                </div>
+
                 <!-- Selector Normativo de Tipos de Reclamo (SARAS) -->
                 <div class="flex flex-col gap-1.5">
                     <label class="font-extrabold text-neutral-700 text-xs uppercase tracking-wider">Tipo de requerimiento / reclamo*</label>

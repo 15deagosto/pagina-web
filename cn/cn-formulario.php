@@ -119,17 +119,20 @@ if ($iopc == 2) {
     $telefono_queja = $_POST['telefono_queja'];
     $asunto_queja = $_POST['asunto_queja'];
     $observacion_queja = $_POST['observacion_queja'];
+    $id_gencia_queja = (int) ($_POST['id_gencia'] ?? 0);
     if (!empty($nombre_queja) && !empty($apellido_queja) && !empty($observacion_queja) && !empty($email_queja) && !empty($telefono_queja) && !empty($asunto_queja)) {
 
         // Registra el requerimiento en el log de quejas del canal digital (reporte "Quejas / Reclamos / Saras" del panel)
         $fnformulario = new Fn_formulario();
-        $conSaras = new Conecciones();
-        $mysqlSaras = $conSaras->crearConexion();
-        $idAgenciaMatriz = 0;
-        $resAgencia = $mysqlSaras->query("SELECT id_nosotros FROM nosotros WHERE nombre_nosotros LIKE '%MATRIZ%' LIMIT 1");
-        if ($resAgencia && $resAgencia->num_rows > 0) {
-            $idAgenciaMatriz = (int) $resAgencia->fetch_assoc()['id_nosotros'];
+        if ($id_gencia_queja <= 0) {
+            $conSaras = new Conecciones();
+            $mysqlSaras = $conSaras->crearConexion();
+            $resAgencia = $mysqlSaras->query("SELECT id_nosotros FROM nosotros WHERE nombre_nosotros LIKE '%MATRIZ%' LIMIT 1");
+            if ($resAgencia && $resAgencia->num_rows > 0) {
+                $id_gencia_queja = (int) $resAgencia->fetch_assoc()['id_nosotros'];
+            }
         }
+        $idAgenciaMatriz = $id_gencia_queja;
         $fnformulario->fnformulario_cquejassaras_xdata(
             $nombre_queja . ' ' . $apellido_queja,
             $email_queja,
