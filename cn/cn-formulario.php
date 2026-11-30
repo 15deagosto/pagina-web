@@ -144,6 +144,30 @@ if ($iopc == 2) {
             'Web'
         );
 
+        // Registra el requerimiento en la tabla operativa de quejas (reporte "Quejas / Reclamos" del panel, flujo PENDIENTE/ATENDIDO)
+        $fnformulario->fnformulario_cquejas_xdata(
+            $idAgenciaMatriz,
+            '',
+            $nombre_queja . ' ' . $apellido_queja,
+            $telefono_queja,
+            '',
+            $email_queja,
+            '',
+            '',
+            $asunto_queja,
+            date('Y-m-d'),
+            date('H:i:s'),
+            0,
+            $observacion_queja,
+            '',
+            0,
+            0,
+            $asunto_queja,
+            'Web',
+            $observacion_queja,
+            1
+        );
+
         $html = '<html>
 <head>
   <meta charset="UTF-8">
