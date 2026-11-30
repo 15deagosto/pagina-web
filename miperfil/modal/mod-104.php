@@ -9,7 +9,6 @@ $fn104 = new Fn_104();
 if ($opc_mod == 1) {
     $id = $_POST['dato_1'];
     $tupla = $fn104->fn54_rquejas_x($id);
-    $quejaname=$fn104->fn104_tipo_quejas($tupla[0]['tipo_queja']);
     ?>
     <div class="modal-header">
         <h5 class="modal-title">Detalle Queja</h5>

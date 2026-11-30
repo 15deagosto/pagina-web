@@ -47,7 +47,11 @@ class Fn_43 {
     function fn54_rquejas_x($id) {
         $con = new Conecciones;
         $mysqlidato = $con->crearConexion();
-        $sql2 = "SELECT q.*,n.*,z.lugar_zona as lugar_zona , zp.lugar_zona as padrelugar_zona from quejas q , nosotros n , zona z , zona zp where q.id_gencia=n.id_nosotros and z.id_zona=q.id_zona and z.codigopadre_zona=zp.id_zona and id_queja = ".$id." limit 0,1";
+        $sql2 = "SELECT q.*,n.*,z.lugar_zona as lugar_zona , zp.lugar_zona as padrelugar_zona from quejas q "
+                . "LEFT JOIN nosotros n on q.id_gencia=n.id_nosotros "
+                . "LEFT JOIN zona z on z.id_zona=q.id_zona "
+                . "LEFT JOIN zona zp on z.codigopadre_zona=zp.id_zona "
+                . "where q.id_queja = ".$id." limit 0,1";
         //echo $sql2;
         $arreglo=array();
         if (!$resultado2 = $mysqlidato->query($sql2)) {
@@ -136,7 +140,11 @@ class Fn_43 {
             $txtfiltro1 .= ' AND q.estado_queja  = "'.$estado.'" ';
         }      
         
-        $sql2 = "select q.*,n.*,z.lugar_zona as lugar_zona , zp.lugar_zona as padrelugar_zona from quejas q , nosotros n , zona z , zona zp WHERE q.id_gencia=n.id_nosotros and z.id_zona=q.id_zona and z.codigopadre_zona=zp.id_zona And q.fecha_queja >= '$fdesde' and q.fecha_queja<='$fhasta' $txtfiltro1  ORDER by q.fecha_queja  DESC ";
+        $sql2 = "select q.*,n.*,z.lugar_zona as lugar_zona , zp.lugar_zona as padrelugar_zona from quejas q "
+                . "LEFT JOIN nosotros n on q.id_gencia=n.id_nosotros "
+                . "LEFT JOIN zona z on z.id_zona=q.id_zona "
+                . "LEFT JOIN zona zp on z.codigopadre_zona=zp.id_zona "
+                . "WHERE q.fecha_queja >= '$fdesde' and q.fecha_queja<='$fhasta' $txtfiltro1  ORDER by q.fecha_queja  DESC ";
         //echo $sql2;
         $arreglo;
         if (!$resultado2 = $mysqlidato->query($sql2)) {
